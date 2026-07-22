@@ -1,41 +1,51 @@
+package assignment9;
+
 import java.util.Scanner;
 
-class Book {
-    String title;
-    String author;
-    boolean isAvailable;
-
-    void displayStatus() {
-        System.out.println("\n--- BOOK STATUS REPORT ---");
-        System.out.println("Title     : " + title);
-        System.out.println("Author    : " + author);
-        
-        if (isAvailable) {
-            System.out.println("Status    : Available to Borrow");
-        } else {
-            System.out.println("Status    : Already Borrowed/Issued");
-        }
-        System.out.println("--------------------------");
-    }
-}
-
-public class Library_Book{
+public class EmailValidator {
     public static void main(String[] args) {
-        System.out.println("=== LIBRARY BOOK TRACKER ===");
+        System.out.println("=== COLLEGE EMAIL VALIDATOR ===");
         Scanner sc = new Scanner(System.in);
 
-        Book b1 = new Book();
+        System.out.print("Email: ");
+        String rawEmail = sc.nextLine();
 
-        System.out.print("Enter Book Title: ");
-        b1.title = sc.nextLine();
+        System.out.print("Required domain (e.g., @chitkara.edu.in): ");
+        String requiredDomain = sc.nextLine();
 
-        System.out.print("Enter Author Name: ");
-        b1.author = sc.nextLine();
+        String email = rawEmail.trim();
 
-        System.out.print("Is the book available right now? (true/false): ");
-        b1.isAvailable = sc.nextBoolean();
+        int firstAtPos = email.indexOf('@');
+        int lastAtPos = email.lastIndexOf('@');
 
-        b1.displayStatus();
+        boolean isValid = true;
+        String reason = "";
+
+        if (firstAtPos == -1) {
+            isValid = false;
+            reason = "Missing '@' symbol.";
+        } else if (firstAtPos == 0) {
+            isValid = false;
+            reason = "No character found before the '@' symbol.";
+        } 
+       
+        else if (firstAtPos != lastAtPos) {
+            isValid = false;
+            reason = "Contains multiple '@' symbols.";
+        } 
+    
+        else if (!email.endsWith(requiredDomain)) {
+            isValid = false;
+            reason = "Does not match the required college domain: " + requiredDomain;
+        }
+
+        System.out.println("\nEMAIL VALIDATION");
+        System.out.println("Email : " + email);
+        if (isValid) {
+            System.out.println("Status: Valid college email");
+        } else {
+            System.out.println("Status: Invalid (" + reason + ")");
+        }
 
         sc.close();
     }

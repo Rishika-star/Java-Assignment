@@ -1,52 +1,70 @@
 import java.util.Scanner;
 
-class TrainerSession {
-    String trainerName;
+class Session {
     String topic;
-    int durationMonths;
+    int duration; 
+    String trainer;
+    String room;
 
-    TrainerSession(String trainerName, String topic) {
-
-        this(trainerName, topic, 1); 
-    }
-
-    TrainerSession(String trainerName, String topic, int durationMonths) {
-        this.trainerName = trainerName;
+    Session(String topic, int duration, String trainer, String room) {
         this.topic = topic;
-        this.durationMonths = durationMonths;
+        this.duration = duration;
+        this.trainer = trainer;
+        this.room = room;
     }
 
-    void displaySession() {
-        System.out.println("\n--- SESSION PLANNER ---");
-        System.out.println("Trainer Name: " + this.trainerName);
-        System.out.println("Topic       : " + this.topic);
-        System.out.println("Duration    : " + this.durationMonths + " Month(s)");
-        System.out.println("-----------------------");
+    Session(String topic, int duration) {
+
+        this(topic, duration, "Not Assigned", "TBD"); 
+    }
+
+    Session(String topic) {
+        this(topic, 1, "Not Assigned", "TBD"); 
+    }
+
+    void displaySessionDetails(String constructorType) {
+        System.out.println("\n--- SESSION DETAILS (" + constructorType + ") ---");
+        System.out.println("Topic         : " + this.topic);
+        System.out.println("Duration      : " + this.duration + " Hours");
+        System.out.println("Trainer Name  : " + this.trainer);
+        System.out.println("Room Location : " + this.room);
+        System.out.println("------------------------------------------------");
     }
 }
 
-public class Session_Planning {
+public class Session_Manager {
     public static void main(String[] args) {
-        System.out.println("=== TRAINER SESSION PLANNER ===");
         Scanner sc = new Scanner(System.in);
+        System.out.println("=== TRAINING SESSION CREATOR ===");
+
+        System.out.print("Enter Session Topic: ");
+        String topic = sc.nextLine();
+
+        System.out.print("Enter Duration (in hours): ");
+        int duration = sc.nextInt();
+        while (duration <= 0) {
+            System.out.print("Invalid duration! Enter 1 or more hours: ");
+            duration = sc.nextInt();
+        }
+        sc.nextLine(); 
 
         System.out.print("Enter Trainer Name: ");
         String trainer = sc.nextLine();
 
-        System.out.print("Enter Topic: ");
-        String topic = sc.nextLine();
+        System.out.print("Enter Room Name/Number: ");
+        String room = sc.nextLine();
 
-        System.out.print("Enter Duration (Enter 0 for Default): ");
-        int duration = sc.nextInt();
+        Session session1 = new Session(topic, duration, trainer, room);
 
-        TrainerSession session;
-        if (duration == 0) {
-            session = new TrainerSession(trainer, topic); 
-        } else {
-            session = new TrainerSession(trainer, topic, duration); 
-        }
+        Session session2 = new Session(topic, duration);
 
-        session.displaySession();
+        Session session3 = new Session(topic);
+
+        System.out.println("\n======= GENERATING REPORTS =======");
+        session1.displaySessionDetails("Complete Details Constructor");
+        session2.displaySessionDetails("Topic & Duration Constructor");
+        session3.displaySessionDetails("Topic Only Constructor");
+
         sc.close();
     }
 }

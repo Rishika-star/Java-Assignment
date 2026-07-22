@@ -1,39 +1,46 @@
 import java.util.Scanner;
 
-public class Hostel_Electricity{
-
+public class Hostel_Electricity {
     public static void main(String[] args) {
-        displayTitle();
+        System.out.println("=== HOSTEL ELECTRICITY TRACKER ===");
         Scanner sc = new Scanner(System.in);
 
-        int[] roomTotals = new int[2];
+        int[][] electricityMatrix = new int[4][7];
+        int totalHostelConsumption = 0;
 
-        for (int i = 0; i < 2; i++) {
-            System.out.println("\n--- Enter Data for Room " + (i + 1) + " ---");
-            System.out.print("Enter Fan units: ");
-            int fan = sc.nextInt();
-            System.out.print("Enter Light units: ");
-            int light = sc.nextInt();
-            roomTotals[i] = fan + light; 
+        System.out.println("Enter units for 4 rooms over 7 days:");
+        for (int i = 0; i < 4; i++) {
+            System.out.println("\n[Entering data for Room " + (i + 1) + "]");
+            for (int j = 0; j < 7; j++) {
+                System.out.print("Day " + (j + 1) + " Units: ");
+                int inputUnits = sc.nextInt();
+
+                while (inputUnits < 0) {
+                    System.out.print("Invalid input! Units cannot be negative. Enter again: ");
+                    inputUnits = sc.nextInt();
+                }
+                electricityMatrix[i][j] = inputUnits;
+            }
         }
-        
-        int totalHostelUnits = calculateTotal(roomTotals);
-        displayReport(totalHostelUnits);
-        
+
+        System.out.println("\nEXPECTED OUTPUT");
+        System.out.println("=================================================");
+
+        for (int i = 0; i < 4; i++) {
+            
+            int roomWeeklyTotal = 0;
+            for (int j = 0; j < 7; j++) {
+                roomWeeklyTotal += electricityMatrix[i][j];
+            }
+            totalHostelConsumption += roomWeeklyTotal;
+
+            System.out.println("Room " + (i + 1) + " Weekly Units: " + roomWeeklyTotal);
+        }
+
+        System.out.println("-------------------------------------------------");
+        System.out.println("Total Hostel Consumption: " + totalHostelConsumption + " units");
+        System.out.println("=================================================");
+
         sc.close();
-    }
-
-    static void displayTitle() {
-        System.out.println("=== HOSTEL ELECTRICITY TRACKER ===");
-    }
-
-    static int calculateTotal(int[] roomTotals) {
-        return roomTotals[0] + roomTotals[1];
-    }
-
-    static void displayReport(int totalUnits) {
-        System.out.println("\n--- ELECTRICITY REPORT ---");
-        System.out.println("Total Hostel Consumption: " + totalUnits + " units");
-        System.out.println("--------------------------");
     }
 }

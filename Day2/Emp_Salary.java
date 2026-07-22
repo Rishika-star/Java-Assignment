@@ -1,34 +1,37 @@
 import java.util.Scanner;
-public class Emp_Salary{
-    public static void main(String[] args){
-        Scanner sc=new Scanner(System.in);
-        System.out.println("Enter Employee Name: ");
-        String name=sc.next();
-        System.out.println("Enter Basic Salary:  ");
-        int basic=sc.nextInt();
-        //HRA AND DA
-        double HRA=basic*0.20;
-        double DA=basic*0.10;
 
-        //GROSS
-        double gross=HRA+DA+basic;
+public class Emp_Salary {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("=== EMPLOYEE SALARY SLIP GENERATOR ===");
 
-        //DEDUCTION(TAX-5%)
-        double tax=gross*0.05;
+        System.out.print("Enter Employee Name: ");
+        String name = sc.nextLine();
 
-        //NET SALARY
-        double net_salary=gross-tax;
+        System.out.print("Basic salary: ");
+        double basicSalary = sc.nextDouble();
 
-      System.out.println("-------EMPLOYEMENT SALARY SLIP-------");
-      System.out.println("Employee Name:     "+name);
-      System.out.println("Basic Salary:      "+basic);
-      System.out.printf("HRA:               %.2f\n",HRA);
-      System.out.printf("DA:                %.2f\n",DA);
-      System.out.printf("Gross Salary:      %.2f:\n", gross);
-      System.out.printf("Tax Applied:       %.2f:\n",tax);
-      System.out.printf("Net Salary:        %.2f:\n",net_salary);
-      
-      
+        while (basicSalary <= 0) {
+            System.out.print("Invalid salary amount! Please enter a positive basic salary: ");
+            basicSalary = sc.nextDouble();
+        }
 
+        double hra = (basicSalary * 20.0) / 100.0;
+        double da = (basicSalary * 10.0) / 100.0;
+        double pf = (basicSalary * 12.0) / 100.0;
+        double grossSalary = basicSalary + hra + da;
+        double netSalary = grossSalary - pf;
+        System.out.println("\nEXPECTED OUTPUT");
+        System.out.println("SALARY SLIP");
+        System.out.println("Employee Name: " + name);
+        System.out.printf("Basic Salary: Rs. %.2f\n", basicSalary);
+        System.out.printf("HRA (20%%): Rs. %.2f\n", hra);
+        System.out.printf("DA (10%%): Rs. %.2f\n", da);
+        System.out.printf("PF (12%%): Rs. %.2f\n", pf);
+        System.out.printf("Gross Salary: Rs. %.2f\n", grossSalary);
+        System.out.printf("Net Salary: Rs. %.2f\n", netSalary);
+        System.out.println("=================================");
+
+        sc.close();
     }
 }

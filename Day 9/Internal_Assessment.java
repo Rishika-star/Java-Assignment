@@ -1,39 +1,43 @@
 import java.util.Scanner;
 
 public class Internal_Assessment {
-
     public static void main(String[] args) {
-        displayTitle();
+        System.out.println("=== STUDENT ASSESSMENT TRACKER ===");
         Scanner sc = new Scanner(System.in);
-        
-        double[] marks = new double[3]; 
-        
-        System.out.print("Enter Attendance Marks (out of 10): ");
-        marks[0] = sc.nextDouble();
-        
-        System.out.print("Enter Assignment Marks (out of 20): ");
-        marks[1] = sc.nextDouble();
-        
-        System.out.print("Enter Mid-Term Marks (out of 30): ");
-        marks[2] = sc.nextDouble();
 
-        double totalInternal = calculateTotalScore(marks);
-        
-        System.out.println("\n--- ASSESSMENT SUMMARY ---");
-        System.out.printf("Total Internal Score: %.2f out of 60\n", totalInternal);
-        System.out.println("--------------------------");
-        sc.close();
-    }
+        int[][] marksMatrix = new int[5][3];
 
-    static void displayTitle() {
-        System.out.println("=== INTERNAL ASSESSMENT SUMMARY ===");
-    }
+        System.out.println("Enter marks for 5 students, 3 assessments each:");
 
-    static double calculateTotalScore(double[] componentMarks) {
-        double total = 0;
-        for (int i = 0; i < componentMarks.length; i++) {
-            total = total + componentMarks[i];
+        for (int i = 0; i < 5; i++) {
+            System.out.println("\n[Entering marks for Student " + (i + 1) + "]");
+            for (int j = 0; j < 3; j++) {
+                System.out.print("Assessment " + (j + 1) + " (0-100): ");
+                int inputMark = sc.nextInt();
+
+                while (inputMark < 0 || inputMark > 100) {
+                    System.out.print("Invalid marks! Please enter a value between 0 and 100: ");
+                    inputMark = sc.nextInt();
+                }
+                marksMatrix[i][j] = inputMark;
+            }
         }
-        return total;
+
+        System.out.println("\nEXPECTED OUTPUT");
+        System.out.println("=================================================");
+
+        for (int i = 0; i < 5; i++) {
+            int total = 0;
+
+            for (int j = 0; j < 3; j++) {
+                total += marksMatrix[i][j];
+            }
+            double average = total / 3.0;
+
+            System.out.printf("Student %d: Total %d, Average %.2f\n", (i + 1), total, average);
+        }
+        System.out.println("=================================================");
+
+        sc.close();
     }
 }

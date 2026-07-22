@@ -1,34 +1,66 @@
 import java.util.Scanner;
 
-class Course {
-    String studentName;
+class Enrollment {
+    String enrollmentId;
+    String learnerName;
     String courseName;
+    double fee;
+    String paymentStatus;
 
-    Course(String studentName, String courseName) {
-        this.studentName = studentName;
+    Enrollment(String enrollmentId, String learnerName, String courseName, double fee, String paymentStatus) {
+        this.enrollmentId = enrollmentId;
+        this.learnerName = learnerName;
         this.courseName = courseName;
+        this.fee = fee;
+        this.paymentStatus = paymentStatus;
     }
 
-    void displayEnrollment() {
-        System.out.println("\n--- ENROLLMENT SUCCESSFUL ---");
-        System.out.println("Student Name: " + studentName);
-        System.out.println("Enrolled In : " + courseName);
-        System.out.println("-----------------------------");
+    Enrollment(String enrollmentId, String learnerName, String courseName, double fee) {
+
+        this(enrollmentId, learnerName, courseName, fee, "Pending");
+    }
+
+    void displayEnrollment(String testCaseLabel) {
+        System.out.println("\n--- ENROLLMENT SUMMARY (" + testCaseLabel + ") ---");
+        System.out.println("Enrollment ID : " + this.enrollmentId);
+        System.out.println("Learner Name  : " + this.learnerName);
+        System.out.println("Course Name   : " + this.courseName);
+        System.out.println("Course Fee    : ₹" + this.fee);
+        System.out.println("Payment Status: " + this.paymentStatus);
+        System.out.println("----------------------------------------------");
     }
 }
 
-public class Course_Enrollment{
+public class Course_Enrollment {
     public static void main(String[] args) {
         System.out.println("=== UNIVERSITY COURSE ENROLLMENT ===");
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter Student Name: ");
-        String student = sc.nextLine();
-        System.out.print("Enter Course Name (e.g., Java, C++): ");
+        System.out.print("Enrollment ID: ");
+        String id = sc.nextLine();
+
+        System.out.print("Learner Name: ");
+        String learner = sc.nextLine();
+
+        System.out.print("Course Name: ");
         String course = sc.nextLine();
 
-        Course studentCourse = new Course(student, course);
-        studentCourse.displayEnrollment();
+        System.out.print("Fee: ₹");
+        double fee = sc.nextDouble();
+    
+        while (fee < 0) {
+            System.out.print("Invalid fee! Course fee cannot be negative. Enter again: ₹");
+            fee = sc.nextDouble();
+        }
+        sc.nextLine(); 
+
+        Enrollment student1 = new Enrollment(id, learner, course, fee);
+
+        Enrollment student2 = new Enrollment("E102", "Neha Sharma", "Python Core", 15000.0, "Paid");
+
+        System.out.println("\n======= GENERATING REPORTS =======");
+        student1.displayEnrollment("Omitted Status - Uses Default");
+        student2.displayEnrollment("Explicit Status Provided");
 
         sc.close();
     }

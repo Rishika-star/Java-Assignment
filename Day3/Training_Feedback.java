@@ -1,26 +1,45 @@
 import java.util.Scanner;
-public class Training_Feedback{
-    public static void main(String[] args){
-        Scanner sc=new Scanner(System.in);
-        System.out.println("Attendee Name:");
-        String name=sc.next();
-        System.out.println("Training Topic:");
-        String topic=sc.next();
-        System.out.println("Infrastructure Rating:");
-        int infra_rating=sc.nextInt();
-        System.out.println("Trainer Rating:");
-        int trainer_rate=sc.nextInt();
-        System.out.println("Material Rating:");
-        int material_rate=sc.nextInt();
-        System.out.println("Comments:");
-        String comment=sc.next();
 
-        System.out.println("***********FEEDBACK SUMMARY***********");
-        System.out.println("Attendee Name:      "+name);
-        System.out.println("Training Topic:     "+topic);
-        System.out.println("Trainer Rating:     "+infra_rating);
-        System.out.println("Trainer Rating:     "+trainer_rate);
-        System.out.println("Material Rating:    "+material_rate);
-        System.out.println("Comments:           "+comment);
+public class Training_Feedback {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("=== TRAINING FEEDBACK SYSTEM ===");
+        System.out.print("Enter Student Name: ");
+        String studentName = sc.nextLine();
+        System.out.print("Content rating (1-5): ");
+        int contentRating = sc.nextInt();
+        while (contentRating < 1 || contentRating > 5) {
+            System.out.print("Invalid! Rating must be on a 1-5 scale. Re-enter Content rating: ");
+            contentRating = sc.nextInt();
+        }
+
+        System.out.print("Explanation rating (1-5): ");
+        int explanationRating = sc.nextInt();
+        while (explanationRating < 1 || explanationRating > 5) {
+            System.out.print("Invalid! Rating must be on a 1-5 scale. Re-enter Explanation rating: ");
+            explanationRating = sc.nextInt();
+        }
+
+        System.out.print("Practical rating (1-5): ");
+        int practicalRating = sc.nextInt();
+        while (practicalRating < 1 || practicalRating > 5) {
+            System.out.print("Invalid! Rating must be on a 1-5 scale. Re-enter Practical rating: ");
+            practicalRating = sc.nextInt();
+        }
+
+        int totalRating = contentRating + explanationRating + practicalRating;
+
+        double averageRating = totalRating / 3.0;
+
+        System.out.println("\nTRAINING FEEDBACK");
+        System.out.println("Student Name: " + studentName);
+        System.out.println("Content: " + contentRating + "/5");
+        System.out.println("Explanation: " + explanationRating + "/5");
+        System.out.println("Practical Work: " + practicalRating + "/5");
+        
+        System.out.printf("Average Rating: %.2f/5\n", averageRating);
+        System.out.println("=================================");
+
+        sc.close();
     }
 }

@@ -1,36 +1,48 @@
+package assignment9;
+
 import java.util.Scanner;
 
-public class Email_Validator {
-
+public class EmailValidator {
     public static void main(String[] args) {
-        displayTitle();
-        Scanner sc = new Scanner(System.in);
-        
-        System.out.print("Enter your College Email ID: ");
-        String email = sc.next();
-
-        boolean isValid = validateEmail(email);
- 
-        displayResult(isValid);
-        
-        sc.close();
-    }
-
-    static void displayTitle() {
         System.out.println("=== COLLEGE EMAIL VALIDATOR ===");
-    }
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Email: ");
+        String rawEmail = sc.nextLine();
 
-    static boolean validateEmail(String email) {
-        return email.contains("@chitkara.edu.in");
-    }
+        System.out.print("Required domain (e.g., @chitkara.edu.in): ");
+        String requiredDomain = sc.nextLine();
+        String email = rawEmail.trim();
+        int firstAtPos = email.indexOf('@');
+        int lastAtPos = email.lastIndexOf('@');
 
-    static void displayResult(boolean isValid) {
-        System.out.println("\n--- VALIDATION RESULT ---");
-        if (isValid) {
-            System.out.println("Status: VALID College Email");
-        } else {
-            System.out.println("Status: INVALID! Must use @chitkara.edu.in");
+        boolean isValid = true;
+        String reason = "";
+        if (firstAtPos == -1) {
+            isValid = false;
+            reason = "Missing '@' symbol.";
+        } else if (firstAtPos == 0) {
+            isValid = false;
+            reason = "No character found before the '@' symbol.";
+        } 
+
+        else if (firstAtPos != lastAtPos) {
+            isValid = false;
+            reason = "Contains multiple '@' symbols.";
+        } 
+
+        else if (!email.endsWith(requiredDomain)) {
+            isValid = false;
+            reason = "Does not match the required college domain: " + requiredDomain;
         }
-        System.out.println("-------------------------");
+
+        System.out.println("\nEMAIL VALIDATION");
+        System.out.println("Email : " + email);
+        if (isValid) {
+            System.out.println("Status: Valid college email");
+        } else {
+            System.out.println("Status: Invalid (" + reason + ")");
+        }
+
+        sc.close();
     }
 }

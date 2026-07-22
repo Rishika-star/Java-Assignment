@@ -1,43 +1,61 @@
 import java.util.Scanner;
 
 public class Bank_Loan {
-
-    // Main Method: Owner Work
     public static void main(String[] args) {
-        
-        displayTitle(); 
-        
+        System.out.println("=== EMI ESTIMATOR ===");
         Scanner sc = new Scanner(System.in);
-        
-        System.out.print("Enter Total Loan Amount: ");
-        double loanAmount = sc.nextDouble();
-        
-        System.out.print("Enter Loan Tenure (in years): ");
+
+        System.out.print("Principal amount: ");
+        double principal = sc.nextDouble();
+        while (principal <= 0) {
+            System.out.print("Invalid! Principal amount must be greater than 0: ");
+            principal = sc.nextDouble();
+        }
+
+        System.out.print("Annual interest rate (%): ");
+        double rate = sc.nextDouble();
+        while (rate < 0 || rate > 100) {
+            System.out.print("Invalid interest rate! Enter between 0 and 100: ");
+            rate = sc.nextDouble();
+        }
+
+        System.out.print("Loan period in years: ");
         int years = sc.nextInt();
+        while (years <= 0) {
+            System.out.print("Invalid period! Years must be 1 or more: ");
+            years = sc.nextInt();
+        }
 
-        int totalMonths = calculateMonths(years);
-        double emi = calculateEMI(loanAmount, totalMonths);
+        System.out.print("Number of months: ");
+        int months = sc.nextInt();
+        while (months <= 0 || months != (years * 12)) {
+            System.out.print("Invalid months matching years! Enter exactly " + (years * 12) + ": ");
+            months = sc.nextInt();
+        }
+        double interest = calculateInterest(principal, rate, years);
 
-        displayEMI(emi);
-        
+        double totalPayable = calculateTotalPayable(principal, interest);
+
+        double monthlyInstallment = calculateMonthlyInstallment(totalPayable, months);
+
+        System.out.println("\nLOAN ESTIMATE");
+        System.out.printf("Simple Interest: Rs. %.2f\n", interest);
+        System.out.printf("Total Payable: Rs. %.2f\n", totalPayable);
+        System.out.printf("Monthly Instalment: Rs. %.2f\n", monthlyInstallment);
+        System.out.println("=====================================");
+
         sc.close();
     }
 
-    static void displayTitle() {
-        System.out.println("=== EMI ESTIMATOR ===");
+    public static double calculateInterest(double principal, double rate, int years) {
+        return (principal * rate * years) / 100.0;
     }
 
-    static int calculateMonths(int years) {
-        return years * 12;
+    public static double calculateTotalPayable(double principal, double interest) {
+        return principal + interest;
     }
 
-    static double calculateEMI(double loanAmount, int totalMonths) {
-        return loanAmount / totalMonths;
-    }
-
-    static void displayEMI(double emi) {
-        System.out.println("\n--- RESULT ---");
-        System.out.printf("Your Monthly EMI is: %.2f\n", emi);
-        System.out.println("--------------");
+    public static double calculateMonthlyInstallment(double totalPayable, int months) {
+        return totalPayable / months;
     }
 }
