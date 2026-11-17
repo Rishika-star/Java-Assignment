@@ -9,11 +9,6 @@ public class Exec_JVM {
         System.out.print("Student name: ");
         String studentName = sc.nextLine();
 
-        while (studentName.trim().isEmpty()) {
-            System.out.print("Invalid Input! Student name cannot be empty. Re-enter: ");
-            studentName = sc.nextLine();
-        }
-
         String stage1 = "Java Source Code (.java)";
         String stage2 = "Java Compiler (javac)";
         String stage3 = "Bytecode (.class)";
